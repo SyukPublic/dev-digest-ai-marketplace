@@ -2,6 +2,8 @@
 
 A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces) with reusable, project-agnostic skills, agents, and MCP servers that can be installed into any project.
 
+**[Browse the catalog →](https://syukpublic.github.io/dev-digest-ai-marketplace/)** — search every plugin, skill, and agent.
+
 ## Installation
 
 Add the marketplace in Claude Code:
@@ -42,6 +44,7 @@ If a plugin appears stale after an update, uninstall and reinstall it.
 plugins/
   <plugin-name>/        # one directory per plugin (see docs/PLUGIN-GUIDELINES.md)
 docs/                   # contributor and maintainer documentation
+site/                   # catalog website (GitHub Pages), rebuilt on every push to main
 ```
 
 ## Documentation
