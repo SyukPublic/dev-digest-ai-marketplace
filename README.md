@@ -20,10 +20,14 @@ Then install a plugin:
 
 ## Available plugins
 
-| Plugin | Description | Category |
-| ------ | ----------- | -------- |
+| Plugin | Description | Depends on |
+| ------ | ----------- | ---------- |
+| [engineering-paved-path](plugins/engineering-paved-path/README.md) | 8 curated stack skills: React, Next.js, Fastify, onion architecture, testing, TypeScript, security | — |
+| [research-tools](plugins/research-tools/README.md) | `researcher` — read-only codebase/web investigation agent with structured reports | — |
+| [architecture-review](plugins/architecture-review/README.md) | `architecture-reviewer` — read-only layering/dependency-direction auditor | engineering-paved-path |
+| [sdd-engineering](plugins/sdd-engineering/README.md) | Spec-driven development workflow: spec → plan → implement → verify → retro | all three above |
 
-_No plugins published yet — the catalog is being bootstrapped._
+Plugins declare dependencies in their manifests, but Claude Code does **not** auto-install them — install dependencies first (see each plugin's README). The full picture, including the runtime composition graph, is in [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
 
 ## Updating
 
@@ -50,6 +54,7 @@ site/                   # catalog website (GitHub Pages), rebuilt on every push 
 ## Documentation
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how a plugin gets from proposal to pull request
+- [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) — plugin dependency graph and runtime composition
 - [docs/PLUGIN-GUIDELINES.md](docs/PLUGIN-GUIDELINES.md) — naming, required structure, manifest fields
 - [docs/RELEASES.md](docs/RELEASES.md) — versioning (SemVer), tags, updates, rollback
 - [docs/SECURITY.md](docs/SECURITY.md) — security model, secrets policy, incident response

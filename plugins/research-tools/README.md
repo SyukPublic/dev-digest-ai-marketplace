@@ -17,6 +17,16 @@ Read-only research agent that investigates codebases and the web and returns str
 
 No dependencies — the plugin is self-contained.
 
+## When to use it
+
+Delegate to `researcher` instead of searching in the main conversation when:
+
+- **The search is broad** — sweeping many files, directories, or naming conventions would flood the main context with file dumps; the agent reads in its own context and hands back only the conclusion with citations.
+- **You need evidence, not vibes** — every claim in its report carries a `file:line` or a URL, and what it could not find is listed explicitly.
+- **A workflow needs facts before acting** — the `sdd-engineering` agents (`spec-creator`, `implementation-planner`) fan out fact-finding to `researcher` during the spec and planning stages for exactly this reason.
+
+For a quick single-fact lookup where you already know the file, a direct search in the main conversation is cheaper.
+
 ## How to use the agent
 
 Once installed, `researcher` is available as a subagent type in every Claude Code session. Spawn it by asking Claude to delegate:
@@ -45,3 +55,13 @@ The agent is constrained by design and by its tool list (`Read, Grep, Glob, Bash
 ## Report format
 
 Every report leads with a TL;DR, presents findings in a table with exact locations/sources, lists what was NOT found, and ends with a confidence rating (High / Medium / Low) plus a one-line reason.
+
+## Getting the best results
+
+- **Ask one concrete question per spawn.** "Where is rate limiting configured and what are the current limits?" beats "look into rate limiting".
+- **Front-load the constraints.** Scope (which package/directory), mode hint (project vs web), and any known dead ends — this skips the clarification round-trip.
+- **Batch independent questions as parallel spawns**, not one agent with five questions — reports stay focused and the searches run concurrently.
+
+## Versioning
+
+SemVer per [RELEASES.md](https://github.com/SyukPublic/dev-digest-ai-marketplace/blob/main/docs/RELEASES.md); release notes in [CHANGELOG.md](CHANGELOG.md). How this plugin fits the wider set: [docs/DEPENDENCIES.md](https://github.com/SyukPublic/dev-digest-ai-marketplace/blob/main/docs/DEPENDENCIES.md).

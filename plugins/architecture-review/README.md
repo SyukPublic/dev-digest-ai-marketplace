@@ -22,6 +22,13 @@ The agent preloads three skills from it at spawn time (`engineering-paved-path:o
 
 Without `engineering-paved-path` installed, the preloaded skills are unavailable; the agent still runs with the self-contained rules embedded in its prompt, but reviews are stronger with the full skill set.
 
+## When to run it
+
+- **As a merge gate** — before a PR, on the branch diff; the PASS/FAIL verdict line is designed for exactly this.
+- **After a feature lands** — audit the touched packages for erosion that accumulated during implementation.
+- **Inside the SDD pipeline** — the `sdd-engineering` plugin's `run-plan` skill spawns this agent automatically in its review stage, in parallel with `plan-verifier`; you don't invoke it yourself there.
+- **Periodically on a hot module** — layering violations are cheapest to fix while the code is still warm.
+
 ## How to use the agent
 
 Once installed, `architecture-reviewer` is available as a subagent type in every Claude Code session. Spawn it by asking Claude to delegate:
@@ -50,3 +57,7 @@ Findings are graded CRITICAL / HIGH / MEDIUM / LOW, each with verbatim `file:lin
 - **No `Write`/`Edit` tools** (tool list: `Read, Grep, Glob, Bash, Skill`). It cannot create, modify, or delete files.
 - **`Bash` is restricted to non-mutating commands** (`git log`, `git diff`, `rg`, ...). No commits, installs, builds, or redirections.
 - **Evidence-first.** A finding without a verbatim citation from code it actually read is not reported.
+
+## Versioning
+
+SemVer per [RELEASES.md](https://github.com/SyukPublic/dev-digest-ai-marketplace/blob/main/docs/RELEASES.md); release notes in [CHANGELOG.md](CHANGELOG.md). How this plugin fits the wider set: [docs/DEPENDENCIES.md](https://github.com/SyukPublic/dev-digest-ai-marketplace/blob/main/docs/DEPENDENCIES.md).

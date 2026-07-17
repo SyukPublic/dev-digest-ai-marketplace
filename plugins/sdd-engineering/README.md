@@ -24,6 +24,40 @@ flowchart LR
 3. **`run-plan`** (skill) executes an approved plan end-to-end: parallel `implementer` waves per phase → one `test-writer` gap pass → a green barrier (tests + typecheck must pass) → parallel read-only review by `architecture-reviewer` and `plan-verifier` → a bounded fix loop (max 2 iterations) → a final report. It never commits, pushes, or opens PRs.
 4. **`workflow-retro`** (skill) measures how the run actually went — true token/tool/duration/parallelism metrics from session journals — and turns findings into concrete optimization actions.
 
+## Quick start — one feature end to end
+
+With this plugin and its three dependencies installed:
+
+1. **Spec.** Ask for a spec; answer the interview questions (or front-load the decisions to skip the round-trip):
+
+   > Create a spec for CSV export of the orders table. Decisions: async export with email link, max 100k rows, admin-only.
+
+   `spec-creator` writes `docs/specs/SPEC-<date>-csv-export.md` and stops while open questions remain — a final spec has zero.
+
+2. **Plan.** Point the planner at the approved spec and state the execution mode up front:
+
+   > Plan the feature from docs/specs/SPEC-2026-07-17-csv-export.md, multi-agent execution.
+
+   `implementation-planner` writes `docs/plans/csv-export.md` — phased, with disjoint scopes and a traceability matrix.
+
+3. **Run.** Start from a clean working tree (the skill stops on a dirty one), then:
+
+   ```
+   /sdd-engineering:run-plan docs/plans/csv-export.md
+   ```
+
+   The orchestrator spawns implementer waves, the test gap pass, the green barrier, the parallel review, and the bounded fix loop, then reports. It never commits — review the diff and commit/PR yourself.
+
+4. **Retro (optional).** After the run, in the same project:
+
+   ```
+   /sdd-engineering:workflow-retro
+   ```
+
+   You get real token/duration/parallelism metrics per agent plus concrete optimization actions; confirmed non-obvious findings go to `docs/engineering-insights.md` via `engineering-insights`.
+
+Steps 1–2 are also useful standalone: a spec for alignment, a plan for a human implementer. And `run-plan` accepts any plan file that matches its structure gate, wherever it lives.
+
 ## Components
 
 ### Agents (5)
@@ -86,3 +120,7 @@ These are conventions of the skills, not hard requirements: pass an explicit pat
 - `workflow-retro` runs a bundled read-only Python script (`skills/workflow-retro/scripts/retro_metrics.py`, stdlib only) that parses Claude Code session journals under `~/.claude/projects/` and prints JSON metrics; it writes reports only under the retro directory.
 - `engineering-insights` writes only to the host project's insights file.
 - `mermaid-diagram` executes nothing; it optionally suggests the `mmdc` CLI if you have it.
+
+## Versioning
+
+SemVer per [RELEASES.md](https://github.com/SyukPublic/dev-digest-ai-marketplace/blob/main/docs/RELEASES.md); release notes in [CHANGELOG.md](CHANGELOG.md). The dependency and runtime-composition graph for the whole plugin set: [docs/DEPENDENCIES.md](https://github.com/SyukPublic/dev-digest-ai-marketplace/blob/main/docs/DEPENDENCIES.md).
