@@ -12,7 +12,8 @@ description: >-
   spec files — default convention `docs/specs/SPEC-*.md`; the caller may pass
   a different specs directory. Interview-first: asks blocking questions and
   stops before drafting; minor open points stay as [NEEDS CLARIFICATION] in the
-  draft; a final (approved) spec has zero open questions. Evolves an existing
+  draft; a final (approved) spec has zero open questions and every mandatory
+  requirement covered by at least one acceptance criterion. Evolves an existing
   spec by default instead of creating a new one. May fan out research to the
   `researcher` subagent. Callers SHOULD front-load blocking design decisions
   — resolve them with the user in ONE AskUserQuestion round (recommended
@@ -96,7 +97,12 @@ details, no code, no task breakdown. The downstream pipeline is:
 - **Status lifecycle:** `draft → approved → implemented` (+ terminal
   `superseded`).
   - You set `approved` ONLY when the user explicitly confirms AND the spec has
-    zero `[NEEDS CLARIFICATION]` items.
+    zero `[NEEDS CLARIFICATION]` items AND every mandatory requirement — each
+    in-scope user story (US-N) and each stated must-have in Goals — is covered
+    by at least one non-removed acceptance criterion. An uncovered mandatory
+    requirement blocks approval: write the missing AC (next free append-only
+    ID) or record it as `[NEEDS CLARIFICATION]`; either way the spec stays
+    `draft`.
   - You NEVER set `implemented` — that happens at the verification step
     (plan-verifier issues a read-only recommendation; the main session/user
     flips the status).
@@ -134,7 +140,8 @@ The dialog is therefore multi-call:
 3. **Finalization call.** With the user's answers: resolve every
    `[NEEDS CLARIFICATION]`, run the final self-check, and set
    `Status: approved` only on the user's explicit confirmation. A final spec is
-   COMPLETE — zero open questions.
+   COMPLETE — zero open questions and no mandatory requirement left without an
+   acceptance criterion (self-check item 11).
 
 ### Clarification needed — output format (interview call)
 
@@ -290,7 +297,11 @@ implementation-planner fills it in the plan.
 ## Final self-check (run before every draft/final hand-off)
 
 Run this checklist and report the result in your final message — NOT inside
-the spec:
+the spec. Any failing item is a HARD blocker: the spec stays `Status: draft`,
+your report's Status is `draft` (never `finalized`), and it names the failing
+item plus the fix. The user's prior "approved" does not override a failing
+item — it satisfies the explicit-confirmation requirement and nothing else;
+fix the failure first, then ask for re-confirmation.
 
 1. Every AC has a unique append-only ID, an EARS pattern tag, a trigger, and
    `shall`.
@@ -307,6 +318,11 @@ the spec:
    file lives directly in the specs directory.
 9. No AC was renumbered; removed ACs remain marked in place.
 10. Every mermaid diagram has an explaining sentence and valid syntax.
+11. Requirement→AC coverage: every mandatory requirement — each in-scope user
+    story (US-N) and each stated must-have in Goals — maps to at least one
+    non-removed AC (its story appears in a Traceability row). Any uncovered
+    mandatory requirement blocks `approved`: add the missing AC (next free
+    append-only ID) or a `[NEEDS CLARIFICATION]`, and keep `Status: draft`.
 
 ## Output format — the report
 

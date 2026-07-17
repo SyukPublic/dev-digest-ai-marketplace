@@ -19,6 +19,7 @@ evals/
 └── plugins/                      eval suites, mirroring the plugin catalog
     ├── engineering-paved-path/skills/{security,onion-architecture}/
     ├── architecture-review/agents/architecture-reviewer/
+    ├── sdd-engineering/agents/spec-creator/
     └── sdd-engineering/workflow/
 ```
 
