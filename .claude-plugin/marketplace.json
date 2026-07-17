@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "dev-digest-ai-marketplace",
+  "owner": {
+    "name": "SyukPublic"
+  },
+  "description": "Reusable Claude Code skills, agents, and MCP servers for any project",
+  "metadata": {
+    "pluginRoot": "./plugins"
+  },
+  "plugins": []
+}
