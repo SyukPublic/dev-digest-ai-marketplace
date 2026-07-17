@@ -1,0 +1,14 @@
+{
+  "name": "sdd-engineering",
+  "version": "1.0.0",
+  "description": "Spec-driven development workflow: spec, plan, implement, verify - with run orchestration and retro tooling",
+  "author": { "name": "Roman Halas" },
+  "license": "MIT",
+  "keywords": ["sdd", "spec-driven", "workflow", "agents", "planning", "orchestration"],
+  "category": "development",
+  "dependencies": [
+    "engineering-paved-path@^1.0.0",
+    "research-tools@^1.0.0",
+    "architecture-review@^1.0.0"
+  ]
+}
